@@ -1,0 +1,70 @@
+Estoy resolviendo un problema en el que debo de recorrer una cadena de letras y 
+buscar las letras que se me piden por ejemplo recorrer en este orden "roygb"
+el siguiente texto y contar las letras recorridas
+roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+
+el problema que estoy teniendo es recorrer ese input.txt en el orden correcto. porque
+realmente no se, si intento hacer un ciclo for en el que recorra las letras que me piden
+dentro de un arreglo y recorrer el input, deberia de hacer el ciclo de recorrer el input
+dentro del for y cada que encuentra la letra el ciclo for se reinicia y empieza desde cero
+el input y deberia de retomar desde donde lo dejo el anterior punto y buscar la letra siguiente
+
+lo que hare sera guardar en una variable las letras que quiero recorrer, luego hare un ciclo while,
+que tendra 2 condiciones para continuar si el texto llega a EOF y si las letras recorridas ya termino
+de recorrerlas, creare una variable que cuente las letras recorridas.
+
+TODO MAL
+en realidad el input.txt debe de recorrer roygbrv infinitamente, y encontrar el resultado del total
+recorrido.
+problemas:
+el detectado es que cuando se encuentre la letras correcta deberia de pasar a la siguiente y retomarla
+desde el punto donde se dejo anteriormente.
+
+primero tomar el input la primera letra, recorrer en el arreglo patron[] = "roygbrv"; si es o recorreria
+1 hasta llegar a "o" en patron, pasa a la siguiente letras si es b, seguiria contando hasta b recorreria
+3 sumado total = 1+3 = 4, ahora seria otra vez "b" iniciando en b en patron seguiria contando hasta
+b, pero primero llega al final de patron entonces inicia otra vez en 0 y contaria hasta b, seria 6.
+
+de la practica me doy cuenta que patron lo recorrera infinitamente hasta que acabe el input, osea sera 
+un ciclo while, necesitare una variable que recorra lo recorrido por la letra, cuando encuentre la
+letra en patron la suma al total de letras recorridas.
+
+ahora hacer ese recorrido mientras se recorre el input.txt seria mas complicado porque cuando pase
+a la siguiente letra se perdera el punto de referencia en patron. la idea era que las letras de input.txt
+recorrieran patron, pero es al reves que se tiene que hacer; claro seria mas facil si input.txt lo
+tomaria y la guardara en una variable y asi si podria recorrer patron sin problemas al pasar a la siguiente
+letra en patron. ahora el tema es que las letras recorran patron deberia de ser posible en la programacion
+Supongamos
+
+la letra primera letra de input.txt o recorre patron y la encuntra despues de 1 salto. pasa la siguiente 
+letra y deberia de iniciar desde el punto en el que lo dejo, un ciclo while anidado, dentro del primer while
+tendre otro que los recorra las letras y cuando llegue a la ultima letra la devuelvo al primer punto
+seria tenes una variable que la recorra y cuando encuentre la letra rompe ese segundo ciclo while.
+
+Retomamos. la primera letra de input.txt 'o' recorre patron y la encuentra al primer salto y pasa a la siguiente
+letra, puede retomar la posicion porque hay una variable que guarda la posicion y cuando pasa al ciclo while
+le suma +1 a la letra y cuando llega a 6 pasa a 0. ahora b, recorre patron y la encuentra despues de 3 saltos
+sumamos los saltos totales 3+1= 4, la siguiente 'b' tendria que darle una vuelta asi que cuando patron
+llega a la posicion 6 pasa a 0 e inicia gracias a que hay una variable que cuenta los saltos no olvida 
+los saltos y sigue contado hasta 'b' saltando 6 veces, sumando 4+6= 10.
+
+se declara la variable que cuenta los saltos del segundo ciclo while y se declara dentro del primer
+ciclo while conteo = 0; asi cuando pasa a la siguiente letra inicia en 0, cuando inicia el segundo ciclo 
+while se el suma conteo++. ahora la variable de iteracion de patron debe de ser fuera de los ciclos while
+asi no se pierde su posicion que quedo, la logica seria asi el segundo ciclo while no se debe de romper
+hasta que cumpla la condiciones
+
+while(1){
+    conteo++;
+    if(patron[j]==c){
+        conteoTotal += conteo;
+        break;
+    }
+    j++;
+    if(j>5){
+        j=0;
+    }
+}
+
+asi con este ciclo while no termina hasta encontrar la letra en patron y va sumando el conteo cada
+que se reinicia el ciclo while.

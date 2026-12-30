@@ -1,0 +1,73 @@
+En este dia tenemos que encontrar los cuadrados marcados por los arboles o sea las almuadillas
+(#) tenho que encontrar los cuadros en un input.txt.
+
+mi idea de hacer el codigo es leer el fgetc y si tiene un arbol(#) marca va al siguiente punto y si
+tiene un arbol(#) se direge las casillas de distancia de ambos arboles justo debajo de si
+mismo y si hay un arbol(#) valida y se dirige debajo del segundo arbol(#) y si hay un arbol(#)
+entonces seria un cuadro completo y suma +1 a los cuadros, y asi sucesivamente, cuando encuentre
+un arbol comenzara ese proceso si no hay un arbol al lado continua hasta llegar al salto de linea
+y despues pasa a la casilla de al lado y si tiene un arbol hace ese proceso, cuando completa
+los dos arboles en la misma linea pasa a la siguiente linea dependiendo la distancia de
+ambos arboles, por ejemplo si hay dos arboles asi #..# entonces es una distancia de 2 espacios
+y pasa 2 casillas abajo. visto de una manera mas especifica.
+
+supongamos que tenemos
+.#..#
+.....
+.....
+.#..#
+.....
+
+primero lee la primera casilla y si hay un arbol comienza el proceso, en este caso no hay un
+arbol la primera casilla es '.'.
+
+siguiente casilla si es un arbol '#', luego pasa a la siguiente casilla y pregunta si hay un
+arbol, en este caso no
+#. x->falla.
+se mantiene en el arbol y pasa a la siguiente casilla y pregunta otra vez
+#.. x->fall.
+pasa a la siguiente casilla
+#..# v-> si hay un arbol
+ahora la distancia entre los arboles es de 2 asi que pasa 2 casillas
+abajo, justo debajo del primer arbol
+#..#
+....
+#
+v->correcto.
+ahora segun los espacios entre los dos primero arboles se salta 2 casillas y verifica si hay
+un arbol
+#..#
+....
+....
+#..#
+v->correcto.
+es correcto, si cumple con lo pedido si es un cuadrado de arboles, asi que pasa le suma
+a la cantidad de cuadrados.
+
+el programa sigue asi hasta que en la linea hay un salto de linea asi que desmarca el primer
+arbol y pasa a la siguiente posicion y vuelve a preguntar si hay un arbol asi hasta acabar
+el programa.
+
+=========== En el codigo ========
+debere de recorrer cada digito y verificar si hay una almohadilla '#' comienza un ciclo 
+que verifica si en las siguientes casillas hay una almohadilla y si la hay segun los espacios
+recorridos le suma uno para ir a las casillas de abajo si ya no hay casillas de abajo pasa
+a la siguiente casilla buscando el arbol(pero en busca del primer arbol) si encuentra el tercer
+arbol para encontrar el 4 arbol le suma la distancia que hay entre el primero y el segundo
+y si en esa posicion hay un arbol se cumple un cuadrado, en total serian 4 condiciones 
+para completar un cuadrado.
+
+para hacer posible este proceso debo de tomar por lineas asi podre recorrer cada linea
+y para la segunda linea si encuentra los dos primeros arboles debo de tomar lineaActual + espacio
+entre 1er arbol y 2do arbol, si hay un NULL desmarco el primer arbol y comienza a recorrer
+la lineaActual para encontrar el primer arbol y seguir el proceso.
+
+===== Cambio de proceso ====
+
+tuve serios problemas al intentar hacerlo todo leyendolo directamente desde el input.txt, ya que estaba haciendo un while anidado y eso me generaba problemas.
+
+Era asi, primero recorria la primera linea y luego en el segundo ciclo while anidado recorria otra vez el while para capturar la segunda linea, el problema es que comparten el mismo puntero y cuando el segundo ciclo while terminaba de recorrerlo terminaba en NULL y asi quedaba el puntero sin opcion de volver al inicio y cuando tocaba volver a recorrerlo simplemente no entraba para el ya cumple la condicion de que si es igual a NULL se salia del while. por eso razon cuando no podia volver a entrar al ciclo while. 
+
+despues de eso tome la decision de capturar todo el input en una matriz, el problema seria que tambien capturaria el salto de linea y '\r' que es muy comun que se guarden asi en windows. asi que la idea que tengo es que como eso solo sale al contar las columnas seria solo en las columnas encontrar la posicion en el que sale uno de los dos y convertirla a '\0' que significa el fin del arreglo. esto lo lograre con strcspn que es una libreria de string.h y cuando encuentre la posicion en el que esten esos digitos que no quiero que esten en el arreglo devolvera el numero y hare que esa posicion marque el fin del arreglo. de ahi todo proseguira normal con el mismo proceso pero esta vez sera mucho menos tedioso.
+
+Creare 2 variables define que MAX_COLUM y MAX_FILA ambos valor 500, asi para no poner directamente 500 cuando limite el tamaño que debe de tener los arreglos.
